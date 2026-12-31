@@ -1,10 +1,29 @@
 <div class="container-fluid">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Donors List</h2>
-    <div class="w-25">
-      <input type="text" class="form-control" placeholder="Search by Name, City, or Blood Group..." [(ngModel)]="searchTerm" (input)="onSearch()">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <h2 class="mb-0">Donors List</h2>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <div style="min-width: 260px;">
+        <input type="text" class="form-control" placeholder="Search by Name, City, or Blood Group..." [(ngModel)]="searchTerm" (input)="onSearch()">
+      </div>
+      <app-download-report-button
+        [disabled]="filteredDonors.length === 0"
+        [isLoading]="isExporting"
+        [recordCount]="filteredDonors.length"
+        recordLabel="donors"
+        [isFiltered]="hasFilter"
+        variant="primary"
+        align="end"
+        (download)="exportDonors($event)">
+      </app-download-report-button>
     </div>
   </div>
+
+  @if (exportErrorMessage) {
+    <div class="alert alert-danger alert-dismissible fade show py-2 px-3 small mb-3" role="alert">
+      {{ exportErrorMessage }}
+      <button type="button" class="btn-close py-2" aria-label="Close" (click)="exportErrorMessage = ''"></button>
+    </div>
+  }
 
   <div class="card shadow-sm">
     <div class="card-body p-0">
