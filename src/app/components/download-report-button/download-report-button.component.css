@@ -1,0 +1,162 @@
+.download-report-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.download-report-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.btn-variant-primary {
+  background-color: #1b5e20;
+  color: #ffffff;
+  border: 1px solid #1b5e20;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.btn-variant-primary:hover:not(:disabled) {
+  background-color: #154a19;
+  border-color: #154a19;
+}
+
+.btn-variant-outline {
+  height: 36px;
+  padding: 0 0.8rem;
+  font-size: 0.82rem;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #574385;
+  border: 1px solid #c4b5fd;
+}
+
+.btn-variant-outline:hover:not(:disabled) {
+  background-color: #f3effa;
+  border-color: #574385;
+  color: #3f2f63;
+}
+
+.download-report-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.chevron-icon {
+  transition: transform 0.15s ease;
+}
+
+.download-report-btn.is-open .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.download-report-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  min-width: 236px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  padding: 0.35rem;
+  z-index: 1080;
+  animation: dropdownFade 0.12s ease-out;
+}
+
+.download-report-menu.align-end {
+  right: 0;
+}
+
+.download-report-menu.align-start {
+  left: 0;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.download-menu-header {
+  padding: 0.45rem 0.65rem 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 0.25rem;
+}
+
+.download-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.6rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.download-menu-item:hover {
+  background-color: #f8fafc;
+}
+
+.format-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-excel {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.icon-csv {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.icon-pdf {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.format-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.format-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.format-subtitle {
+  font-size: 0.72rem;
+  color: #64748b;
+}

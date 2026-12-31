@@ -85,6 +85,11 @@
   animation: modalFadeIn 0.2s ease-out;
 }
 
+.subscriptions-modal-dialog .modal-header {
+  position: relative;
+  z-index: 10;
+}
+
 @keyframes modalFadeIn {
   from {
     opacity: 0;
